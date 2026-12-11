@@ -758,7 +758,7 @@ webhooksCleanup:
     # Defaults to `latest` if omitted
     tag: ~
     # -- (string) Image pull policy
-    # Defaults to image.pullPolicy if omitted
+    # If omitted, Kubernetes decides based on the image tag
     pullPolicy: ~
 
   # -- Image pull secrets

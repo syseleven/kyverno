@@ -41,7 +41,9 @@ spec:
       containers:
         - name: kubectl
           image: {{ (include "kyverno.image" (dict "globalRegistry" .Values.global.image.registry "image" .Values.webhooksCleanup.image "defaultTag" (default .Chart.AppVersion .Values.webhooksCleanup.image.tag))) | quote }}
-          imagePullPolicy: {{ .Values.webhooksCleanup.image.pullPolicy }}
+          {{- with .Values.webhooksCleanup.image.pullPolicy }}
+          imagePullPolicy: {{ . }}
+          {{- end }}
           args:
             - delete-webhooks
           {{- with .Values.webhooksCleanup.resources }}
